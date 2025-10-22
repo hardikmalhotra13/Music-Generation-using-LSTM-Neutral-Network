@@ -1,0 +1,13 @@
+from music21 import stream, note, midi
+
+# Create a stream (sequence of notes)
+melody = stream.Stream()
+
+# Add a simple C major scale: C4-D4-E4-F4-G4
+notes = ['C4', 'D4', 'E4', 'F4', 'G4']
+for n in notes:
+    melody.append(note.Note(n, quarterLength=1))
+
+# Save as MIDI
+melody.write('midi', fp='test_scale.mid')
+print("test_scale.mid created successfully!")
